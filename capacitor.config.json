@@ -1,0 +1,8 @@
+{
+  "appId": "com.kcosmos.game",
+  "appName": "K-Cosmos",
+  "webDir": "www",
+  "backgroundColor": "#07061e",
+  "android": { "backgroundColor": "#07061e" },
+  "ios": { "backgroundColor": "#07061e", "contentInset": "always" }
+}
