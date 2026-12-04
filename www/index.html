@@ -1137,11 +1137,22 @@ const SHP={
  zig:(x,y)=>(x===0&&y>=5)||(x===7&&y<=2)||(x===1&&y===7)||(x===6&&y===0),
  star:(x,y)=>((x===0||x===7)&&y!==3&&y!==4)||((y===0||y===7)&&x!==3&&x!==4),
  twin:(x,y)=>(x===3||x===4)&&y>=2&&y<=5,
- n6s:(x,y)=>x===0||x===7||(y===0&&(x===1||x===6))||(y===7&&(x===1||x===6))};
-const SHN={full:['기본','Classic'],n6:['좁은 은하로','Narrow lane'],n7:['비대칭 궤도','Offset orbit'],sq6:['작은 성역','Small sanctum'],cut:['깎인 궤도','Clipped orbit'],diam:['다이아 성운','Diamond nebula'],cross:['십자 성좌','Cross constellation'],donut:['고리 행성','Ring world'],hour:['모래시계','Hourglass'],pill:['쌍둥이 기둥','Twin pillars'],H:['H 정거장','H station'],arch:['아치 관문','Arch gate'],zig:['지그재그','Zigzag'],star:['별 문양','Star sigil'],twin:['쌍성 분리','Split binary'],n6s:['캡슐','Capsule']};
+ n6s:(x,y)=>x===0||x===7||(y===0&&(x===1||x===6))||(y===7&&(x===1||x===6)),
+ w7:(x,y)=>x===7,
+ h7:(x,y)=>y===0,
+ h6:(x,y)=>y===0||y===7,
+ r67:(x,y)=>x===0||x===7||y===0,
+ r76:(x,y)=>x===7||y===0||y===7,
+ r7x:(x,y)=>x===7||y===0||((x===0||x===6)&&(y===1||y===7)),
+ r6d:(x,y)=>x===0||x===7||y===0||y===7||((x===3||x===4)&&(y===3||y===4))};
+const SHN={full:['기본','Classic'],n6:['좁은 은하로','Narrow lane'],n7:['비대칭 궤도','Offset orbit'],sq6:['작은 성역','Small sanctum'],cut:['깎인 궤도','Clipped orbit'],diam:['다이아 성운','Diamond nebula'],cross:['십자 성좌','Cross constellation'],donut:['고리 행성','Ring world'],hour:['모래시계','Hourglass'],pill:['쌍둥이 기둥','Twin pillars'],H:['H 정거장','H station'],arch:['아치 관문','Arch gate'],zig:['지그재그','Zigzag'],star:['별 문양','Star sigil'],twin:['쌍성 분리','Split binary'],n6s:['캡슐','Capsule'],w7:['7×8 회랑','7×8 corridor'],h7:['8×7 평원','8×7 plain'],h6:['8×6 띠','8×6 band'],r67:['6×7 성역','6×7 sanctum'],r76:['7×6 성역','7×6 sanctum'],r7x:['7×7 성채','7×7 citadel'],r6d:['6×6 고리','6×6 ring']};
 function shapeFor(k){const L=LV[k];if(L&&L.shape)return L.shape;if(!L||L.endless||L.boss)return'full';if(L.daily)return['diam','cross','donut','hour','star','pill','H','cut'][new Date().getDate()%8];
-  if(k<2)return'full';const g=Math.floor(k/7),p=g<1?['full','n6','cut','pill','donut','full']:g<3?['n6','cut','diam','cross','donut','hour','pill','H','full']:g<6?['diam','cross','hour','H','arch','zig','star','twin','n7','sq6','n6s','donut']:['sq6','star','zig','arch','twin','diam','hour','cross','n6s','n7','H'];
+  if(k<2)return'full';const g=Math.floor(k/7),p=g<1?['n7','full','w7','h7','n6','full']:g<3?['n7','w7','sq6','cut','h7','diam','r67','cross','donut','h6','hour','pill','r76','H','full']:g<6?['diam','r7x','cross','hour','sq6','H','arch','r6d','zig','star','w7','twin','n7','r67','n6s','donut','h6']:['sq6','star','r6d','zig','arch','r7x','twin','diam','r67','hour','cross','r76','n6s','n7','H','h6'];
   return p[(k*7+g*3)%p.length]}
+/* zoom+center the board on its live cells so 6x6 / 7x7 / 7x8 boards fill the frame */
+function fitBoard(){let x0=8,x1=-1,y0=8,y1=-1;for(let i=0;i<64;i++)if(!VD[i]){const x=i%8,y=i>>3;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  const bd=$('xBd');if(!bd||x1<0)return;const w=x1-x0+1,h=y1-y0+1,sc=Math.min(8/w,8/h,1.34),cx=(x0+x1+1)/2-4,cy=(y0+y1+1)/2-4;
+  bd.style.scale=sc===1?'':String(sc);bd.style.translate=(cx||cy)?(-sc*cx*12.5)+'% '+(-sc*cy*12.5)+'%':'';X&&(X.dim=w+'×'+h)}
 function mkVD(n){const f=SHP[n]||SHP.full;return Array.from({length:64},(_,i)=>!!f(i%8,i>>3))}
 const E=new Map();
 const ty=i=>X.T[i]?X.T[i].t:null;
@@ -1243,7 +1254,7 @@ function setPos(el,i,dur){if(dur!=null)el.style.transitionDuration=dur+'ms';el.s
 function redraw(o,cls){const el=E.get(o.id);if(!el)return;el.innerHTML=tileSVG(o);if(cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}}
 const rndCell=()=>{let i;do i=Math.floor(Math.random()*64);while(VD[i]);return i};
 const colTop=x=>{for(let y=0;y<8;y++)if(!VD[y*8+x])return y*8+x;return -1},colBot=x=>{for(let y=7;y>=0;y--)if(!VD[y*8+x])return y*8+x;return -1};
-function renderCells(){let h='';const sh=VD.some(v=>v);$('xBd').classList.toggle('shp',sh);$('xTray').classList.toggle('shp',sh);
+function renderCells(){let h='';const sh=VD.some(v=>v);$('xBd').classList.toggle('shp',sh);$('xTray').classList.toggle('shp',sh);fitBoard();
   const ed=(i,j,ok)=>!ok||VD[j];
   let eh='';for(let i=0;i<64;i++){if(VD[i]){h+='<div class="vd"></div>';eh+='<div></div>';continue}const x=i%8,y=i>>3;let st='';
     if(sh){const b=[];const c='rgba(241,223,174,.75)';if(ed(i,i-8,y>0))b.push('inset 0 2px 0 '+c);if(ed(i,i+8,y<7))b.push('inset 0 -2px 0 '+c);if(ed(i,i-1,x>0))b.push('inset 2px 0 0 '+c);if(ed(i,i+1,x<7))b.push('inset -2px 0 0 '+c);const T=ed(i,i-8,y>0),B2=ed(i,i+8,y<7),Lf=ed(i,i-1,x>0),Rt=ed(i,i+1,x<7),rr=[T&&Lf,T&&Rt,B2&&Rt,B2&&Lf].map(v=>v?'22%':'0').join(' ');if(rr!=='0 0 0 0')st=' style="border-radius:'+rr+'"';const cc=[],gc='linear-gradient('+c+','+c+')',vd=(ok,j)=>ok&&VD[j];if(!T&&!Lf&&vd(x>0&&y>0,i-9))cc.push(gc+' 0 0/2px 2px no-repeat');if(!T&&!Rt&&vd(x<7&&y>0,i-7))cc.push(gc+' 100% 0/2px 2px no-repeat');if(!B2&&!Rt&&vd(x<7&&y<7,i+9))cc.push(gc+' 100% 100%/2px 2px no-repeat');if(!B2&&!Lf&&vd(x>0&&y<7,i+7))cc.push(gc+' 0 100%/2px 2px no-repeat');
