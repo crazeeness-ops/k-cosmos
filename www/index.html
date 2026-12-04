@@ -1693,29 +1693,29 @@ function bSprite(c,hp,w,h){const key=c+hp+'_'+(w|0)+'x'+(h|0);if(C.spr[key])retu
   if(hp>1){g.strokeStyle='rgba(255,236,190,.95)';g.lineWidth=1.3;rr(g,2,2,w-4,h-4,Math.max(1,R-2));g.stroke()}
   if(hp>2){g.fillStyle='rgba(255,246,220,.95)';g.beginPath();g.arc(w/2,h/2,Math.min(2.2,h*.16),0,7);g.fill()}
   return C.spr[key]={cn,pad}}
-function buildWave(){const{W,H}=C,w=C.wave,mc=25,gap=1.2,mx=8,top=38,R=Math.random;
+function buildWave(){const{W,H}=C,w=C.wave,mc=9+2*Math.min(2,(w-1)>>1),gap=3,mx=10,top=40,R=Math.random;
   /* maze: walls 2 bricks thick, corridors 1 brick wide -> dense block with thin paths */
-  const ux=[],uy=[];for(let c=0;c<mc;c++)ux.push(c%2?1:2);
-  const nbx=ux.reduce((a,b)=>a+b,0),bw=(W-mx*2-gap*(nbx-1))/nbx,bh=Math.min(7,bw*.95);
+  const ux=[],uy=[];for(let c=0;c<mc;c++)ux.push(1);
+  const nbx=ux.reduce((a,b)=>a+b,0),bw=(W-mx*2-gap*(nbx-1))/nbx,bh=Math.min(20,bw*.5);
   /* fill ~60% of the field height with maze rows (odd count, 3 units per wall+corridor pair) */
-  const maxU=Math.floor((H*.6-top)/(bh+gap));let mr=Math.min(33,25+((w-1)>>1)*2,((maxU-1)/3|0)*2+1);mr=Math.max(11,mr);
-  uy.length=0;for(let r=0;r<mr;r++)uy.push(r%2?1:2);
+  const maxU=Math.floor((H*.55-top)/(bh+gap));let mr=Math.min(13,9+((w-1)>>1)*2,(maxU%2?maxU:maxU-1));mr=Math.max(7,mr);
+  uy.length=0;for(let r=0;r<mr;r++)uy.push(1);
   const colX=[];let u=0;for(let c=0;c<mc;c++){const xs=[];for(let k=0;k<ux[c];k++)xs.push(mx+(u+k)*(bw+gap));colX.push(xs);u+=ux[c]}
   const rowI=[];u=0;for(let r=0;r<mr;r++){const ys=[];for(let k=0;k<uy[r];k++)ys.push(u+k);rowI.push(ys);u+=uy[r]}const nby=u;
   const g=[];for(let r=0;r<mr;r++)g.push(new Array(mc).fill(1));
   const st=[[1,mr-2]];g[mr-2][1]=0;
   while(st.length){const[c,r]=st[st.length-1],nbs=[[2,0],[-2,0],[0,2],[0,-2]].map(([dc,dr])=>[c+dc,r+dr,dc,dr]).filter(([x,y])=>x>0&&y>0&&x<mc-1&&y<mr-1&&g[y][x]);
     if(!nbs.length){st.pop();continue}const[x,y,dc,dr]=nbs[Math.floor(R()*nbs.length)];g[r+dr/2][c+dc/2]=0;g[y][x]=0;st.push([x,y])}
-  for(let r=1;r<mr-1;r++)for(let c=1;c<mc-1;c++)if(g[r][c]&&(r%2)!==(c%2)&&R()<.05)g[r][c]=0;
-  const odd=[];for(let c=1;c<mc-1;c+=2)odd.push(c);const ents=[],ne=w>=3?3:2;
+  for(let r=1;r<mr-1;r++)for(let c=1;c<mc-1;c++)if(g[r][c]&&(r%2)!==(c%2)&&R()<.18)g[r][c]=0;
+  const odd=[];for(let c=1;c<mc-1;c+=2)odd.push(c);const ents=[],ne=2;
   while(ents.length<ne){const c=odd[Math.floor(R()*odd.length)];if(!ents.includes(c))ents.push(c)}
-  ents.forEach(c=>{g[mr-1][c]=g[mr-1][c-1]=g[mr-1][c+1]=0;g[mr-2][c-1]=g[mr-2][c+1]=0});
+  ents.forEach(c=>{g[mr-1][c]=0});
   const dust=[];for(let r=1;r<mr-2;r++)for(let c=1;c<mc-1;c++)if(!g[r][c]&&R()<.05)dust.push([r,c]);
   C.by0=top;C.rowH=bh+gap;C.rowsB=Array.from({length:nby},()=>[]);
-  C.gates=ents.map(c=>{const xs=colX[c];return{x:(xs[0]+xs[xs.length-1]+bw)/2,y:top+nby*(bh+gap),w:bw*4.5}});
+  C.gates=ents.map(c=>{const xs=colX[c];return{x:(xs[0]+xs[xs.length-1]+bw)/2,y:top+nby*(bh+gap),w:bw*1.8}});
   C.br=[];for(let r=0;r<mr;r++)for(let c=0;c<mc;c++)if(g[r][c]){const border=r===0||c===0||c===mc-1;
     for(const ri of rowI[r])for(const x of colX[c]){const hp=w>=2&&border?2:w>=4&&R()<.1?2:1;
-      const k={x,y:top+ri*(bh+gap),w:bw,h:bh,hp,c:TC[((ri/3|0)+w)%6],ph:Math.random()*6,flash:0};C.br.push(k);C.rowsB[ri].push(k)}}
+      const k={x,y:top+ri*(bh+gap),w:bw,h:bh,hp,c:TC[(ri+w)%6],ph:Math.random()*6,flash:0};C.br.push(k);C.rowsB[ri].push(k)}}
   for(const[r,c]of dust)for(const ri of rowI[r])for(const x of colX[c]){const k={x,y:top+ri*(bh+gap),w:bw,h:bh,hp:1,c:TC[((ri/3|0)+w+3)%6],ph:Math.random()*6,flash:0};C.br.push(k);C.rowsB[ri].push(k)}}
 function newBall(){C.balls=[{x:C.px,y:C.H-48,vx:0,vy:0,r:3.2,stuck:true,tr:[]}]}
 const cSpd=()=>Math.min(C.H*1.3,C.H*(.74+C.wave*.05)+C.hits*.5);
