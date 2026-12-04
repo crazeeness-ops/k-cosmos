@@ -17,6 +17,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - name: Use fixed debug signing key (so updates install over the old app)
+        run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
