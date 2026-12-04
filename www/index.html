@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>K-Cosmos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@400;500;600;700;800;900&family=Orbit&family=Exo+2:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +15,12 @@
    LAYOUT one column: map = scene, call to action, nights, games; play = top bar, hud, tray, boosters */
 :root{color-scheme:dark;--bg:#090c26;--ink:#fbf8ff;--soft:#b9b3e0;--line:rgba(255,255,255,.14);--glass:rgba(22,18,64,.72);--rose:#ff6f91;--ice:#8fdcff;--gold:#ffd84a;--pearl:linear-gradient(90deg,#ffd6e6,#c9fff0,#d9ccff,#c6ecff,#ffe6c9,#ffd6e6)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overflow-x:hidden;overscroll-behavior:none}
+.scr{overflow-x:clip}
+body:has(#m3.on){overflow:hidden;touch-action:none}
+#m3.on{height:100vh;height:100dvh;overflow:hidden}
+.veil .card{box-sizing:border-box;max-width:calc(100vw - 32px);min-width:0}
+.iB{flex-wrap:wrap}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2","IBM Plex Sans KR",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .tw{animation:tw 2.8s ease-in-out infinite alternate}
