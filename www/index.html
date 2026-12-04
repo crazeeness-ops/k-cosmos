@@ -17,7 +17,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow-x:hidden;overscroll-behavior:none}
 .scr{overflow-x:clip}
-body:has(#m3.on){overflow:hidden;touch-action:none}
+body:has(#m3.on),body:has(#arc.on),body:has(#catch.on),body:has(#weave.on){overflow:hidden;touch-action:none}
+#arc.on,#catch.on,#weave.on{box-sizing:border-box;height:100vh;height:100dvh;overflow:hidden}
+#arc .stage,#catch .stage{min-height:0}
 #m3.on{height:100vh;height:100dvh;overflow:hidden}
 .veil .card{box-sizing:border-box;max-width:calc(100vw - 32px);min-width:0}
 .iB{flex-wrap:wrap}
