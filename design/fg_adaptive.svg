@@ -9,7 +9,7 @@
 <clipPath id="cp"><circle cx="512" cy="520" r="230"/></clipPath>
 <clipPath id="back"><rect x="0" y="0" width="1024" height="520"/></clipPath>
 <clipPath id="front"><rect x="0" y="520" width="1024" height="504"/></clipPath>
-</defs><g transform="translate(512 512) scale(.6) translate(-512 -512)">
+</defs><g transform="translate(512 500) scale(0.72) translate(-512 -520)">
 <circle cx="512" cy="520" r="330" fill="url(#glow)"/>
 <!-- ring back half -->
 <g transform="rotate(-18 512 520)" clip-path="url(#back)">

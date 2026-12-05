@@ -12,7 +12,6 @@
 <circle cx="110" cy="520" r="2.5" opacity=".6"/><circle cx="330" cy="930" r="3" opacity=".7"/><circle cx="620" cy="80" r="2" opacity=".6"/><circle cx="780" cy="950" r="2" opacity=".5"/>
 <circle cx="70" cy="860" r="2" opacity=".5"/><circle cx="960" cy="130" r="2" opacity=".6"/><circle cx="450" cy="150" r="1.8" opacity=".5"/><circle cx="200" cy="700" r="1.8" opacity=".5"/>
 </g>
-
 <defs>
 <radialGradient id="f_pl" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#e8fbff"/><stop offset=".18" stop-color="#8fe3ff"/><stop offset=".5" stop-color="#5a6cf0"/><stop offset=".8" stop-color="#3a1f8f"/><stop offset="1" stop-color="#1a0c4a"/></radialGradient>
 <linearGradient id="f_band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc8" stop-opacity="0"/><stop offset=".5" stop-color="#ff8fc8" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/></linearGradient>
@@ -24,7 +23,7 @@
 <clipPath id="f_cp"><circle cx="512" cy="520" r="230"/></clipPath>
 <clipPath id="f_back"><rect x="0" y="0" width="1024" height="520"/></clipPath>
 <clipPath id="f_front"><rect x="0" y="520" width="1024" height="504"/></clipPath>
-</defs>
+</defs><g transform="translate(512 500) scale(1.2) translate(-512 -520)">
 <circle cx="512" cy="520" r="330" fill="url(#f_glow)"/>
 <!-- ring back half -->
 <g transform="rotate(-18 512 520)" clip-path="url(#f_back)">
@@ -55,4 +54,4 @@
 </g>
 <circle cx="300" cy="300" r="7" fill="#fff" opacity=".9"/>
 <circle cx="770" cy="760" r="6" fill="#ffe7a8" opacity=".9"/>
-</svg>
+</g></svg>
