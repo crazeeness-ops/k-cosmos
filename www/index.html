@@ -676,6 +676,7 @@ i.cc{background:radial-gradient(circle at 34% 28%,#fffdf0 0 7%,transparent 12%),
 <div class="veil mid" id="setV"><div class="setC" id="setC"></div></div>
 <canvas id="conf"></canvas>
 <script>
+const hasJong=w=>{const c=String(w).trim().slice(-1).charCodeAt(0)-0xAC00;return c>=0&&c<11172&&c%28>0};
 const GR=10,NC=80;let BB={x0:0,y0:0,w:8,h:8,x1:7,y1:7};
 
 {
@@ -813,7 +814,7 @@ const AFTER=[
  [['a','은빛 달이 푸른 행성 곁을 돌기 시작했어요.','A silver moon begins to circle the blue planet.'],['a','이제 여섯 가지 조각이 섞여 와요. 특수 조각을 잘 만들어 보세요.','Six kinds of fragments now arrive. Build your specials wisely.'],['a','별 짜기도 열렸어요. 조각을 놓아 줄을 채우는 퍼즐이에요.','Star Weave is unlocked: place pieces to fill the lines.']],
  [['n','거대한 고리 행성이 바깥 궤도에 떠올랐어요.','A ringed giant rises on the outer orbit.'],['a','짙은 암흑 물질은 두 번 걷어야 해요. 유성과 초신성을 써 보세요.','Dense dark matter needs two hits. Meteors and supernovas help.']],
  [['a','혜성이 긴 꼬리를 끌며 지나가요. 우주가 살아 움직이기 시작했어요.','A comet sweeps past, trailing light. Your universe is coming alive.']],
- [['a','장미빛 성운이 피어났어요. 이제 마지막 구역만 남았어요.','A rose nebula blooms. Only the final sector remains.']],
+ [['a','장밋빛 성운이 피어났어요. 이제 마지막 구역만 남았어요.','A rose nebula blooms. Only the final sector remains.']],
  [['n','마지막 조각이 놓이자, 모든 천체가 하나의 소용돌이로 이어졌어요.','As the last fragment settles, every body joins a single spiral.'],['a','축하해요, 설계자님. 이것이 당신의 은하예요.','Congratulations, Architect. This is your galaxy.'],['a','다음 항로도 열렸어요. 물결 은하에서 새 우주를 이어 지어요. 끝없는 우주 모드도 열렸어요.','A new route is open: continue building in the Tide Galaxy. The Endless Cosmos is now open too.']]];
 function noxSVG(v){const A=v===3,p='n'+v,u=k=>'url(#'+p+k+')',
   C=A?{h1:'#bff4ff',h2:'#3fb8ff',h3:'#2a3cff',ar1:'#4a5a8a',ar2:'#141a36',ar3:'#04060f',rim:'#9ff0ff',rim2:'#4fd2ff',eye:'#7ff6ff',eye2:'#1aa0ff',g1:'#ffffff',g2:'#cfd8ff',g3:'#5a6aa8',core:'#9ff0ff',core2:'#2a6bff',cape1:'#1a2a6a',cape2:'#050816',bolt:'#cff8ff'}
@@ -1066,7 +1067,7 @@ function renderMap(){
   $('goT').textContent=all?ENDN:secName(PR.ch)+' · '+LV[PR.ch].mv+tx('수',' moves');
   $('tag').textContent=ch>=7?(all&&g===GN-1?tx('열 개의 은하가 모두 빛나요. 당신이 지은 우주가 완성되었어요.','All ten galaxies are shining. The universe you built is complete.'):tx(G+' 완성. 일곱 천체가 하나의 은하로 이어졌어요.',G+' complete. Seven bodies spiral as one.'))
     :ch===0?(g===0?tx('아무것도 없는 우주. 첫 번째 빛을 밝혀 주세요.','An empty universe. Kindle its very first light.'):tx(G+', 아직 텅 빈 하늘이에요. 첫 빛을 밝혀 주세요.',G+' is still dark. Kindle its first light.'))
-    :tx(G+' · 천체 '+ch+'/7 · 다음은 '+BODY[ch]+'이에요.',G+' · '+ch+' of 7 bodies · next, '+BODY[ch]+'.');
+    :tx(G+' · 천체 '+ch+'/7 · 다음은 '+BODY[ch]+(hasJong(BODY[ch])?'이에요.':'예요.'),G+' · '+ch+' of 7 bodies · next, '+BODY[ch]+'.');
   const dOn=PR.ch>=1,dDone=PR.dl.last===dayKey(0),ds=new Date().toLocaleDateString(LANG==='ko'?'ko-KR':'en-US',{month:'long',day:'numeric'});
   $('gDaily').disabled=!dOn;$('gDaily').classList.toggle('done',dDone);$('dState').textContent=dDone?'✓':dOn?'›':'';
   $('dSub').textContent=dOn?ds+' · '+tx('연속 '+streakNow()+'일',streakNow()+'-day streak')+(dDone?tx(' · 오늘 완료',' · cleared today'):''):tx('구역 1 완료 후 열림','Unlocks after Sector 1');
@@ -1204,13 +1205,13 @@ function startLevel(k){
   X.T.forEach((o,i)=>{if(!o)return;const el=mk(o);el.style.transitionDuration='0ms';el.style.transform='translate('+(i%8)*100+'%,'+((i/8|0)-9)*100+'%)';});
   requestAnimationFrame(()=>requestAnimationFrame(()=>X.T.forEach((o,i)=>{if(!o)return;const el=E.get(o.id);el.style.transitionDuration=(320+(i%8)*30+(7-(i/8|0))*25)+'ms';el.style.transitionTimingFunction='cubic-bezier(.3,1.3,.5,1)';setPos(el,i)})));
   hud();resetHint();
-  $('xTip').textContent=X.endless?tx('30수 안에 최고 점수에 도전하세요','Chase a high score in 30 moves'):L.astro?tx('우주비행사를 맨 아랫줄까지 내려 구조하세요','Bring the astronauts down to the bottom row'):L.rock?tx('소행성 옆에서 조각을 맞추거나 특수 조각으로 부수세요','Match next to asteroids or hit them with power pieces'):X.spread?tx('매 수마다 암흑 물질을 걷어내지 않으면 번져요','Clear dark matter every move or it spreads'):TIP0;
+  $('xTip').textContent=X.endless?tx('30수 안에 최고 점수에 도전하세요','Chase a high score in 30 moves'):L.astro?tx('우주비행사를 맨 아랫줄까지 내려 구조하세요','Bring the astronauts down to the bottom row'):L.rock?tx('소행성 옆에서 조각을 맞추거나 특수 조각으로 부수세요','Match next to asteroids or hit them with power pieces'):X.spread?tx('수마다 암흑 물질을 걷어내지 않으면 번져요','Clear dark matter every move or it spreads'):TIP0;
   if(X.boss){PR.met=PR.met||{};const g=k>=HB0?k-HB0:Math.floor(k/7),key=X.boss.type+'-'+g;if(!PR.met[key]){PR.met[key]=1;saveP();busy=true;talk(BOSSL(X.boss.type,g),levelIntro);return}}
   levelIntro();
 }
 const NLINE=[['빈 우주에 첫 번째 빛을 밝혀요','Kindle the first light in an empty universe'],['암흑 물질이 띠처럼 흐르고 있어요','A band of dark matter drifts across the sector'],['암흑 물질이 고리처럼 둘러쌌어요','Dark matter has formed a ring'],['구역 한가운데가 십자로 막혔어요','A cross of dark matter blocks the core'],['바닥에 짙은 암흑 물질이 깔렸어요','Dense dark matter has settled below'],['암흑 물질이 마름모로 뭉쳤어요','Dark matter has clustered into a diamond'],['마지막 구역, 은하의 중심을 완성해요','The final sector: complete the galactic core']].map(a=>tx(a[0],a[1]));
 function levelIntro(){busy=true;$('iT').textContent=X.endless?ENDN:secName(X.lv);$('iP').textContent=X.endless?tx('30수 안에 최고 점수에 도전해요','Chase a high score in 30 moves'):X.daily?tx('매일 바뀌는 특별 구역 · 연속 기록에 도전해요','A new sector every day · keep your streak alive'):isHB(X.lv)?GALN(X.lv-HB0):X.lv<7?NLINE[X.lv]:GALN(Math.floor(X.lv/7))+' · '+tx('다음 천체: ','next body: ')+BODY[X.lv%7];
-  const MS=[];if(X.goal.astro)MS.push(tx('🧑‍🚀 조난 구조: 우주비행사를 맨 아랫줄로','🧑‍🚀 Rescue: bring astronauts to the bottom'));if(X.goal.rock)MS.push(tx('☄ 소행성대: 옆에서 맞춰 부숴요','☄ Asteroid belt: match beside them to break'));if(X.spread)MS.push(tx('🌑 번지는 암흑: 매 수마다 걷어내야 해요','🌑 Spreading dark: clear some every move'));if(MS.length&&!X.boss)$('iP').textContent+=' · '+MS.join(' · ');
+  const MS=[];if(X.goal.astro)MS.push(tx('🧑‍🚀 조난 구조: 우주비행사를 맨 아랫줄로','🧑‍🚀 Rescue: bring astronauts to the bottom'));if(X.goal.rock)MS.push(tx('☄ 소행성대: 옆에서 맞춰 부숴요','☄ Asteroid belt: match beside them to break'));if(X.spread)MS.push(tx('🌑 번지는 암흑: 수마다 걷어내야 해요','🌑 Spreading dark: clear some every move'));if(MS.length&&!X.boss)$('iP').textContent+=' · '+MS.join(' · ');
   if(X.gift)$('iP').textContent+=tx(' · ✦ 은하의 축복: 시작 아이템 4개',' · ✦ Galaxy Blessing: 4 power pieces at start');
   if(isWand())$('iP').textContent+=tx(' · ☄ 혜성의 행운: 연쇄와 아이템이 더 자주 나와요',' · ☄ Comet Luck: more combos & power-ups');
   const ks=Object.keys(X.goal);$('iG').innerHTML=ks.map(k=>'<div>'+(k==='boss'?bossSvg(X.boss.type):GIC(k))+(k==='boss'?'HP ':'')+X.goal[k]+'</div>').join('');
@@ -2095,7 +2096,7 @@ function openBody(k){const g=gv,ch=Math.max(0,Math.min(7,PR.ch-g*7)),[x,y,R]=BP[
     else{const b=$(gk);if(b&&b.disabled){gOk=false;gNote=b.dataset.lock||tx('아직 잠겨 있어요','Locked')}else gNote=inf[2]==='daily'||inf[2]==='endless'?tx('무료','Free'):tx('코인 '+BCOST+'개 · 보유 '+PR.cc,BCOST+' coins · you have '+PR.cc);if(!born){gOk=false;gNote=tx('천체가 태어나면 열려요','Opens once this body is born')}}
     const secOk=sec<=PR.ch&&sec<NS;
     $('pvC').innerHTML='<button class="pvX" id="pvX" aria-label="'+tx('닫기','Close')+'">✕</button>'
-     +'<small class="pvG">'+GALN(g)+' · '+BLBL[k]+(g?' '+ROM[g]:'')+'</small><h3>'+n+'</h3><p class="pvD">'+(born?(LANG==='ko'?inf[1][0]:inf[1][1]):tx('아직 태어나지 않은 천체예요. 구역 '+(sec+1)+'을 클리어하면 이곳에 탄생해요.','Not yet born. Clear Sector '+(sec+1)+' and it will appear here.'))+'</p>'
+     +'<small class="pvG">'+GALN(g)+' · '+BLBL[k]+(g?' '+ROM[g]:'')+'</small><h3>'+n+'</h3><p class="pvD">'+(born?(LANG==='ko'?inf[1][0]:inf[1][1]):tx('아직 태어나지 않은 천체예요. 구역 '+(sec+1)+('013678'.includes(String(sec+1).slice(-1))?'을':'를')+' 클리어하면 이곳에 탄생해요.','Not yet born. Clear Sector '+(sec+1)+' and it will appear here.'))+'</p>'
      +'<button class="pvB" id="pvS"'+(secOk?'':' disabled')+'><span class="pvI">'+(sec+1)+'</span><span class="pvT"><b>'+secName(sec)+(LV[sec]&&LV[sec].boss?' · BOSS':'')+'</b><small>'+(sec<PR.ch?tx('다시 도전해 별을 모아요','Replay to earn more stars'):sec===PR.ch?tx('지금 도전할 구역','Your next sector'):tx('앞 구역을 먼저 깨요','Clear earlier sectors first'))+'</small></span><span class="pvSt">'+(sec<PR.ch?stars:'')+'</span></button>'
      +'<button class="pvB gm2" id="pvGm"'+(gOk?'':' disabled')+'><span class="pvI">'+(inf[2]==='hb'?bossSvg(3):inf[2]==='daily'?'☀':inf[2]==='endless'?'∞':'✦')+'</span><span class="pvT"><b>'+gname+'</b><small>'+gNote+'</small></span><span class="pvGo">›</span></button>';
     $('pv').classList.add('on');
