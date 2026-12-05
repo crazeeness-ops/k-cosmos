@@ -21,6 +21,8 @@ jobs:
         run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
+      - name: Generate app icons from assets/
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#1b1352' --iconBackgroundColorDark '#1b1352'
       - run: npx cap sync android
       - name: Build debug APK
         working-directory: android

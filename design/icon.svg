@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<radialGradient id="b" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#3a2a8f"/><stop offset=".45" stop-color="#1b1352"/><stop offset="1" stop-color="#07051a"/></radialGradient>
+<radialGradient id="n1" cx="22%" cy="78%" r="45%"><stop offset="0" stop-color="#ff5fa2" stop-opacity=".55"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></radialGradient>
+<radialGradient id="n2" cx="84%" cy="20%" r="40%"><stop offset="0" stop-color="#5fd6ff" stop-opacity=".45"/><stop offset="1" stop-color="#5fd6ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="n3" cx="70%" cy="88%" r="35%"><stop offset="0" stop-color="#9b6bff" stop-opacity=".5"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#b)"/>
+<rect width="1024" height="1024" fill="url(#n1)"/><rect width="1024" height="1024" fill="url(#n2)"/><rect width="1024" height="1024" fill="url(#n3)"/>
+<g fill="#fff">
+<circle cx="140" cy="170" r="4" opacity=".9"/><circle cx="260" cy="90" r="2.5" opacity=".7"/><circle cx="880" cy="420" r="3" opacity=".8"/><circle cx="930" cy="760" r="2.5" opacity=".6"/>
+<circle cx="110" cy="520" r="2.5" opacity=".6"/><circle cx="330" cy="930" r="3" opacity=".7"/><circle cx="620" cy="80" r="2" opacity=".6"/><circle cx="780" cy="950" r="2" opacity=".5"/>
+<circle cx="70" cy="860" r="2" opacity=".5"/><circle cx="960" cy="130" r="2" opacity=".6"/><circle cx="450" cy="150" r="1.8" opacity=".5"/><circle cx="200" cy="700" r="1.8" opacity=".5"/>
+</g>
+
+<defs>
+<radialGradient id="f_pl" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#e8fbff"/><stop offset=".18" stop-color="#8fe3ff"/><stop offset=".5" stop-color="#5a6cf0"/><stop offset=".8" stop-color="#3a1f8f"/><stop offset="1" stop-color="#1a0c4a"/></radialGradient>
+<linearGradient id="f_band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc8" stop-opacity="0"/><stop offset=".5" stop-color="#ff8fc8" stop-opacity=".55"/><stop offset="1" stop-color="#ff8fc8" stop-opacity="0"/></linearGradient>
+<linearGradient id="f_gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".2" stop-color="#f6dc8a"/><stop offset=".45" stop-color="#fff6d0"/><stop offset=".65" stop-color="#e7b84a"/><stop offset="1" stop-color="#7a4a0c"/></linearGradient>
+<linearGradient id="f_gold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8dc"/><stop offset=".45" stop-color="#f3cf6a"/><stop offset="1" stop-color="#b5770f"/></linearGradient>
+<radialGradient id="f_glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fd8ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fd8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="f_spec" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="f_sg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c0" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+<clipPath id="f_cp"><circle cx="512" cy="520" r="230"/></clipPath>
+<clipPath id="f_back"><rect x="0" y="0" width="1024" height="520"/></clipPath>
+<clipPath id="f_front"><rect x="0" y="520" width="1024" height="504"/></clipPath>
+</defs>
+<circle cx="512" cy="520" r="330" fill="url(#f_glow)"/>
+<!-- ring back half -->
+<g transform="rotate(-18 512 520)" clip-path="url(#f_back)">
+<ellipse cx="512" cy="520" rx="372" ry="96" fill="none" stroke="url(#f_gold)" stroke-width="30"/>
+<ellipse cx="512" cy="520" rx="330" ry="80" fill="none" stroke="#f9e7a8" stroke-opacity=".45" stroke-width="6"/>
+</g>
+<!-- planet -->
+<circle cx="512" cy="520" r="230" fill="url(#f_pl)"/>
+<g clip-path="url(#f_cp)">
+<ellipse cx="512" cy="470" rx="320" ry="38" fill="url(#f_band)" transform="rotate(-18 512 520)"/>
+<ellipse cx="512" cy="600" rx="320" ry="26" fill="#2a1470" opacity=".35" transform="rotate(-18 512 520)"/>
+<circle cx="600" cy="640" r="250" fill="#0b0430" opacity=".35"/>
+</g>
+<ellipse cx="430" cy="410" rx="88" ry="56" fill="url(#f_spec)" transform="rotate(-30 430 410)"/>
+<circle cx="512" cy="520" r="230" fill="none" stroke="#bfefff" stroke-opacity=".35" stroke-width="4"/>
+<!-- ring front half -->
+<g transform="rotate(-18 512 520)" clip-path="url(#f_front)">
+<ellipse cx="512" cy="520" rx="372" ry="96" fill="none" stroke="#3a2200" stroke-opacity=".35" stroke-width="34" transform="translate(0 6)"/>
+<ellipse cx="512" cy="520" rx="372" ry="96" fill="none" stroke="url(#f_gold)" stroke-width="30"/>
+<ellipse cx="512" cy="520" rx="330" ry="80" fill="none" stroke="#fff3c4" stroke-opacity=".6" stroke-width="6"/>
+<ellipse cx="512" cy="527" rx="372" ry="96" fill="none" stroke="#fffbe8" stroke-opacity=".55" stroke-width="3"/>
+</g>
+<!-- gold sparkle star -->
+<g transform="translate(742 282)">
+<circle r="96" fill="url(#f_sg)"/>
+<path d="M0 -112 C10 -30 30 -10 112 0 C30 10 10 30 0 112 C-10 30 -30 10 -112 0 C-30 -10 -10 -30 0 -112Z" fill="url(#f_gold2)" stroke="#fff5cf" stroke-width="3"/>
+<path d="M0 -112 C6 -40 14 -14 0 0 C-14 -14 -6 -40 0 -112Z" fill="#fff" opacity=".55"/>
+</g>
+<circle cx="300" cy="300" r="7" fill="#fff" opacity=".9"/>
+<circle cx="770" cy="760" r="6" fill="#ffe7a8" opacity=".9"/>
+</svg>
