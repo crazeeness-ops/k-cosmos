@@ -1183,6 +1183,7 @@ const ty=i=>X.T[i]?X.T[i].t:null;
 const rT=()=>Math.floor(Math.random()*X.nt);
 function startLevel(k){
   const L=LV[k];if(LV[DI]===undefined)0;VD=mkVD(shapeFor(k));X={lv:k,shape:shapeFor(k),mv:L.mv,nt:L.nt,goal:Object.assign({},L.goal),T:new Array(NC).fill(null),C:layout(L.cl,L.hard),score:0,endless:!!L.endless,daily:!!L.daily,revived:false,done:false};
+  for(const g of Object.keys(X.goal))if(/^\d+$/.test(g)&&+g>=X.nt){const v=X.goal[g];delete X.goal[g];let t=X.nt-1;while(t>=0&&X.goal[t]!=null)t--;if(t>=0)X.goal[t]=v}/* never ask for a piece type this stage doesn't spawn */
   X.C=X.C.map((v,i)=>VD[i]?0:v);const cs=X.C.reduce((a,b)=>a+b,0);if(cs)X.goal.cloud=cs;
   if(L.astro){X.goal.astro=L.astro;X.aLeft=L.astro-Math.min(2,L.astro)}else X.aLeft=0;
   if(L.rock)X.goal.rock=L.rock;
@@ -1350,9 +1351,9 @@ function hud(){
 }
 function bumpGoal(k){const el=document.querySelector('.gc[data-k="'+k+'"]');if(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
 function findRuns(){const runs=[];
-  for(let y=0;y<8;y++){let x=0;while(x<8){const t=ty(y*8+x);if(t==null||t<0){x++;continue}let e=x+1;while(e<8&&ty(y*8+e)===t)e++;if(e-x>=3){const c=[];for(let k=x;k<e;k++)c.push(y*8+k);runs.push({d:'h',c})}x=e}}
-  for(let x=0;x<8;x++){let y=0;while(y<8){const t=ty(y*8+x);if(t==null||t<0){y++;continue}let e=y+1;while(e<8&&ty(e*8+x)===t)e++;if(e-y>=3){const c=[];for(let k=y;k<e;k++)c.push(k*8+x);runs.push({d:'v',c})}y=e}}
-  for(let y=0;y<7;y++)for(let x=0;x<7;x++){const i=y*8+x,t=ty(i);if(t==null||t<0)continue;if(ty(i+1)===t&&ty(i+8)===t&&ty(i+9)===t)runs.push({d:'s',c:[i,i+1,i+8,i+9]})}
+  for(let y=0;y<GR;y++){let x=0;while(x<8){const t=ty(y*8+x);if(t==null||t<0){x++;continue}let e=x+1;while(e<8&&ty(y*8+e)===t)e++;if(e-x>=3){const c=[];for(let k=x;k<e;k++)c.push(y*8+k);runs.push({d:'h',c})}x=e}}
+  for(let x=0;x<8;x++){let y=0;while(y<GR){const t=ty(y*8+x);if(t==null||t<0){y++;continue}let e=y+1;while(e<GR&&ty(e*8+x)===t)e++;if(e-y>=3){const c=[];for(let k=y;k<e;k++)c.push(k*8+x);runs.push({d:'v',c})}y=e}}
+  for(let y=0;y<GR-1;y++)for(let x=0;x<7;x++){const i=y*8+x,t=ty(i);if(t==null||t<0)continue;if(ty(i+1)===t&&ty(i+8)===t&&ty(i+9)===t)runs.push({d:'s',c:[i,i+1,i+8,i+9]})}
   return runs}
 function plan(runs,pref){const clear=new Set(),spawn=new Map(),cnt=new Map(),lines=runs.filter(r=>r.d!=='s'),sq=runs.filter(r=>r.d==='s');
   runs.forEach(r=>r.c.forEach(i=>clear.add(i)));
