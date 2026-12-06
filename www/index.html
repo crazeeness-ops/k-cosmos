@@ -209,9 +209,9 @@ body:has(#map.on){overflow:hidden;overscroll-behavior:none}
 .mshH{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px}.mshH b{font:500 17px Orbitron,"Orbit","IBM Plex Sans KR",sans-serif;letter-spacing:.06em;color:#f4e2b2}
 .mshX{width:34px;height:34px;border-radius:50%;border:1px solid rgba(233,214,160,.4);background:rgba(255,255,255,.04);color:#f4e2b2;font-size:15px;cursor:pointer}
 .mshB{overflow-y:auto;padding:4px 14px 18px;overscroll-behavior:contain}.mshB .gnav{margin-top:0}.mshB .daily{margin-top:0}.mshB .bh{margin-top:0}
-#map .secBar{margin:0 -4px;padding:8px 8px 6px;border-radius:20px;background:linear-gradient(180deg,rgba(30,24,80,.55),rgba(10,9,30,.7));border:1px solid rgba(233,214,160,.28);backdrop-filter:blur(8px)}
-#map .secBar .gnav{margin:0 0 6px;gap:6px}#map .secBar .gnav button{width:30px;height:30px;font-size:18px}#map .secBar #gName{flex:1;text-align:center;font-size:13px}#map .secBar #gName small{margin-left:6px;font-size:10px;opacity:.7}
-#map .secBar .nights{padding:2px 2px 4px;row-gap:8px;gap:6px;background:none;border:0;box-shadow:none}
+#map .secBar{margin:0 -4px;padding:10px 8px 8px;border-radius:20px;background:linear-gradient(180deg,rgba(30,24,80,.55),rgba(10,9,30,.7));border:1px solid rgba(233,214,160,.28);backdrop-filter:blur(8px)}
+#map .secBar .gnav{margin:0 0 16px;gap:6px}#map .secBar .gnav button{width:30px;height:30px;font-size:18px}#map .secBar #gName{flex:1;text-align:center;font-size:13px}#map .secBar #gName small{margin-left:6px;font-size:10px;opacity:.7}
+#map .secBar .nights{padding:2px 2px 6px;row-gap:20px;gap:7px;background:none;border:0;box-shadow:none}
 #map .secBar .nt.cur{animation:ntCur 1.6s ease-in-out infinite}@keyframes ntCur{50%{box-shadow:0 0 0 3px rgba(255,220,140,.55),0 0 18px rgba(255,210,120,.7)}}
 #map .mBot{margin-top:-10px}#map #go{display:none!important}#map .secBar .hbN{padding:4px 10px!important;margin-top:0;gap:8px;min-height:0}#map .secBar .hbN .hbI,#map .secBar .hbN .hbI svg{width:26px!important;height:26px!important;flex:0 0 26px}#map .secBar .hbN small,#map .secBar .hbN span:not(.hbI) small{display:none}#map .secBar .hbN b{font-size:12px}#map .secBar .blessN{font-size:10.5px;padding:2px 6px;margin:0}#map .mBot .tag{margin-bottom:6px}.mshB .bh>span{display:none}
 #map .pill,#m3 .pill{cursor:pointer;padding-right:30px!important;position:relative}#map .pill::after,#m3 .pill::after{content:'+';position:absolute;right:5px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 sans-serif;color:#1b1352;background:linear-gradient(180deg,#fff2c0,#e0a73a);box-shadow:0 0 8px rgba(255,210,120,.6)}
@@ -1674,8 +1674,10 @@ async function trySwap(a,b){
       else if(other.k){gal.gt=commonT();seed.add(X.T.indexOf(gal));X.T.forEach((p,j)=>{if(p&&p.t===gal.gt)seed.add(j)})}
       else{gal.gt=other.t;if(other.s&&other.s!=='g'){X.T.forEach((p,j)=>{if(p&&p.t===other.t&&!p.s){p.s=Math.random()<.5?'h':'v';if(other.s==='b')p.s='b';if(other.s==='p')p.s='p';redraw(p,'new')}});await sleep(300)}
         seed.add(X.T.indexOf(gal));X.T.forEach((p,j)=>{if(p&&p.t===other.t)seed.add(j)})}}
-    else{seed.add(a);seed.add(b);if(A.s&&B.s)seed=await combo(A,B,a,b)}
-    await blast(seed);await fall();await settle([]);
+    let spw=new Map();
+    if(!gal){seed.add(a);seed.add(b);if(A.s&&B.s)seed=await combo(A,B,a,b);
+      else{const nIdx=A.s?a:b,runs=findRuns().filter(r=>r.c.includes(nIdx)||r.c.every(i=>X.T[i]&&!X.T[i].s));if(runs.length){const pl=plan(runs,[nIdx]);pl.clear.forEach(i=>seed.add(i));spw=pl.spawn;spw.forEach((v,i)=>seed.add(i))}}}
+    await blast(seed,spw);await fall();await settle([]);
   }else{
     if(!findRuns().length){swapD(a,b);setPos(ea,a,170);setPos(eb,b,170);tone(200,.1,0,'triangle',.04);await sleep(180);busy=false;resetHint();return}
     useMove();await settle([a,b]);
