@@ -191,6 +191,15 @@ h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--li
 /* ---- overlays ---- */
 .veil{position:fixed;inset:0;background:rgba(5,4,20,.72);display:none;place-items:end center;padding:16px;z-index:50}
 .veil.on{display:grid}
+#map .pill,#m3 .pill{cursor:pointer;padding-right:30px!important;position:relative}#map .pill::after,#m3 .pill::after{content:'+';position:absolute;right:5px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:900 15px/1 sans-serif;color:#1b1352;background:linear-gradient(180deg,#fff2c0,#e0a73a);box-shadow:0 0 8px rgba(255,210,120,.6)}
+.shopC{max-height:calc(100dvh - 40px);overflow-y:auto;padding:22px 16px 16px!important}.shopC h3{margin:0 0 4px}.shD{margin:0 0 10px;font-size:12.5px;opacity:.8}
+.shBal{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:99px;background:#120e3a;border:1px solid rgba(233,214,160,.5);font:900 16px Orbitron,"Orbit",sans-serif;color:#ffe9a8;margin-bottom:10px}.shBal i{width:14px;height:14px;display:inline-block}
+.shL{display:flex;flex-direction:column;gap:8px;text-align:left}
+.shR{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(60,50,140,.45),rgba(20,16,60,.55));border:1px solid rgba(160,150,255,.25)}
+.shR.set{border-color:rgba(255,215,120,.6);background:linear-gradient(180deg,rgba(110,80,30,.45),rgba(40,26,10,.55))}
+.shI{flex:0 0 42px;width:42px;height:44px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.shI svg{width:100%;height:100%}.shI.six{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;align-content:center}.shI.six svg{width:100%;height:auto}
+.shB{flex:1;min-width:0}.shB b{display:block;font-size:14px;color:#fff}.shB small{display:block;font-size:11px;opacity:.75;line-height:1.3}.shB em{font-style:normal;font-size:11px;color:#bfe8ff}
+.shBuy{flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:8px 12px;border:0;border-radius:99px;background:linear-gradient(180deg,#fff2c0,#e0a73a 55%,#a86a12);color:#2a1606;font:900 14px Orbitron,"Orbit",sans-serif;box-shadow:0 3px 0 #5a3608;cursor:pointer}.shBuy i{width:12px;height:12px;display:inline-block}.shBuy:disabled{filter:grayscale(1) brightness(.6);box-shadow:none}.shBuy:active{transform:translateY(2px)}
 .veil.mid{place-items:center}
 .talk{position:relative;width:min(100%,540px);padding:20px 20px 16px 120px;min-height:150px;cursor:pointer;margin-bottom:env(safe-area-inset-bottom,0);border-radius:24px;background:linear-gradient(180deg,rgba(40,32,110,.96),rgba(20,16,60,.96));border:2px solid #5a4fc0;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 -10px 40px rgba(0,0,0,.5)}
 .talk svg{position:absolute;left:10px;bottom:10px;width:104px;height:140px}
@@ -493,7 +502,7 @@ body.bQuake .board,body.bQuake #xBd{animation:bq .7s}
 .pvGo{font-size:22px;color:#f1dfae}
 
 /* ---- 3D UI pass ---- */
-.pill i,.bo small i,i.dI2,i.dI3{background:conic-gradient(#fff6c8 0 45deg,#e09a1e 0 90deg,#ffe48a 0 135deg,#a9650c 0 180deg,#ffd76a 0 225deg,#8a4f08 0 270deg,#fff2b4 0 315deg,#c98314 0)!important;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)!important;filter:drop-shadow(0 0 4px rgba(255,210,100,.7))}
+.pill i,.bo small i,i.dI2,i.dI3,.shBal i,.shBuy i{background:conic-gradient(#fff6c8 0 45deg,#e09a1e 0 90deg,#ffe48a 0 135deg,#a9650c 0 180deg,#ffd76a 0 225deg,#8a4f08 0 270deg,#fff2b4 0 315deg,#c98314 0)!important;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 64%,50% 100%,38% 64%,0 50%,38% 36%)!important;filter:drop-shadow(0 0 4px rgba(255,210,100,.7))}
 i.dI2,i.dI3{display:inline-block}
 .card .stars i{background:conic-gradient(from 0deg at 50% 57%,#fff8d8 0 36deg,#e2a12a 0 72deg,#ffe28a 0 108deg,#b36c10 0 144deg,#f5c24a 0 180deg,#8f540a 0 216deg,#ffd46a 0 252deg,#a8660e 0 288deg,#fff0b8 0 324deg,#d18c1c 0)!important;filter:drop-shadow(0 3px 0 #6b3a06) drop-shadow(0 0 12px rgba(255,200,80,.6))}
 .card .stars i.off{background:conic-gradient(from 0deg at 50% 57%,#4a4290 0 36deg,#2a2468 0 72deg,#433b86 0 108deg,#1c1850 0 144deg,#3a3380 0 180deg,#15123e 0 216deg,#3e3784 0 252deg,#1a1648 0 288deg,#4a4290 0 324deg,#252060 0)!important;filter:drop-shadow(0 3px 0 #0c0a2c)}
@@ -708,6 +717,7 @@ i.cc{background:radial-gradient(circle at 34% 28%,#fffdf0 0 7%,transparent 12%),
 
 <div class="veil mid" id="introV"><div class="card"><h3 id="iT"></h3><p id="iP"></p><div class="goalsBig" id="iG"></div><span class="mvb" id="iM"></span><div class="iBw"><small id="iBh"></small><div class="iB" id="iB"></div></div><div class="row"><button class="btn" id="iGo" data-en="Start">시작</button></div></div></div>
 <div class="veil mid" id="setV"><div class="setC" id="setC"></div></div>
+<div class="veil mid" id="shopV"><div class="card shopC"><h3 id="shT"></h3><p class="shD" id="shD"></p><div class="shBal"><i></i><span class="dustN">0</span></div><div class="shL" id="shL"></div><div class="row"><button class="btn ghost" id="shX"></button></div></div></div>
 <canvas id="conf"></canvas>
 <script>
 const hasJong=w=>{const c=String(w).trim().slice(-1).charCodeAt(0)-0xAC00;return c>=0&&c<11172&&c%28>0};
@@ -986,6 +996,16 @@ function invIcon(k){return k==='gl'?gloveSVG(false,true):gemSVG(k)}
 function invName(k){return tx(IVN[k][0],IVN[k][1])}
 function giveInv(k,n=1,toast=true){PR.inv=PR.inv||{};PR.inv[k]=(PR.inv[k]||0)+n;saveP();glvUI();if(typeof X!=='undefined'&&X&&cur==='m3')hud();
   if(toast){const t=document.createElement('div');t.className='ivToast';t.innerHTML=invIcon(k)+'<span>'+invName(k)+' +'+n+'</span>';document.body.appendChild(t);setTimeout(()=>t.remove(),2500);tone(1568,.3,0,'sine',.035);tone(2349,.4,.1,'sine',.03);const b=document.getElementById(IVID[k]);if(b){b.classList.remove('got');void b.offsetWidth;b.classList.add('got')}}}
+const SHOP={shuf:80,ham:120,fuel:180,las:200,cre:260,bh:300},SHSET=1000;
+const IVD={ham:['조각 하나를 천둥으로 깨요','Smash one piece'],las:['가로·세로 한 줄씩 지워요','Clear a row and a column'],bh:['같은 색 조각을 모두 빨아들여요','Swallow every piece of one color'],fuel:['남은 수를 3 늘려요','+3 moves'],shuf:['판을 새로 섞어요','Shuffle the board'],cre:['특수 조각 3개를 만들어요','Create 3 power pieces']};
+function shopUI(){$('shT').textContent=tx('별가루 상점','Stardust Shop');$('shD').textContent=tx('별가루로 보석을 살 수 있어요. 여섯 보석을 하나씩 모으면 우주의 핵!','Trade stardust for gems. Hold one of each to fuse a Cosmic Core!');$('shX').textContent=tx('닫기','Close');
+  const inv=PR.inv||{};let h=Object.keys(SHOP).map(k=>'<div class="shR"><span class="shI">'+gem3D(k)+'</span><span class="shB"><b>'+invName(k)+' <em>×'+(inv[k]||0)+'</em></b><small>'+tx(IVD[k][0],IVD[k][1])+'</small></span><button class="shBuy" data-k="'+k+'"'+(PR.dust<SHOP[k]?' disabled':'')+'><i></i>'+SHOP[k]+'</button></div>').join('');
+  h+='<div class="shR set"><span class="shI six">'+GEMS.map(k=>gem3D(k)).join('')+'</span><span class="shB"><b>'+tx('여섯 보석 세트','Six-Gem Set')+'</b><small>'+tx('보석 6종 1개씩 · 바로 우주의 핵 완성','One of each gem · a Cosmic Core, ready')+'</small></span><button class="shBuy" data-k="set"'+(PR.dust<SHSET?' disabled':'')+'><i></i>'+SHSET.toLocaleString()+'</button></div>';
+  $('shL').innerHTML=h;dustUI();
+  $('shL').querySelectorAll('.shBuy').forEach(b=>b.onclick=()=>{const k=b.dataset.k,c=k==='set'?SHSET:SHOP[k];if(PR.dust<c)return;PR.dust-=c;if(k==='set')GEMS.forEach(t=>giveInv(t,1,false));else giveInv(k,1,false);saveP();chord(3,.06);tone(1568,.25,0,'sine',.035);const ix=[...$('shL').children].indexOf(b.closest('.shR'));shopUI();if(typeof X!=='undefined'&&X&&cur==='m3')hud();const r=$('shL').children[ix];r&&r.animate([{transform:'scale(1)'},{transform:'scale(1.04)',boxShadow:'0 0 18px rgba(255,220,140,.7)'},{transform:'scale(1)'}],{duration:380})})}
+function openShop(){shopUI();$('shopV').classList.add('on');tone(1175,.2,0,'sine',.03)}
+$('shX').onclick=()=>{$('shopV').classList.remove('on')};$('shopV').addEventListener('click',e=>{if(e.target.id==='shopV')$('shopV').classList.remove('on')});
+document.querySelectorAll('#map .pill,#m3 .pill').forEach(p=>p.onclick=()=>{if(cur==='m3'&&(busy||(X&&X.done)))return;openShop()});
 const IVROT=['ham','shuf','fuel','las','cre','bh','ham','fuel','shuf','las','cre','bh'];
 
 /* ================= map ================= */
@@ -1127,7 +1147,7 @@ function renderMap(){
   $('dSub').textContent=dOn?ds+' · '+tx('연속 '+streakNow()+'일',streakNow()+'-day streak')+(dDone?tx(' · 오늘 완료',' · cleared today'):''):tx('구역 1 완료 후 열림','Unlocks after Sector 1');
   ccUI();mUI();$('gEnd').disabled=PR.ch<7;
   $('gEnd').textContent=PR.ch<7?tx('끝없는 우주 · 첫 은하 완성 후 열림','Endless Cosmos · after your first galaxy'):ENDN+tx(' · 최고 ',' · best ')+PR.best.toLocaleString();
-  $('foot').textContent=tx('여섯 별의 보석은 별 3개 첫 클리어, 큰 연쇄, 보스 처치, 미션, 보너스 상자로 얻어요. 여섯 보석을 하나씩 모으면 우주의 핵으로 합쳐 판 전체를 깨뜨려요. 광고와 결제는 자리만 잡아 둔 데모입니다.','The six star gems are earned from first 3-star clears, big chains, bosses, missions and bonus chests. Hold one of each to fuse the Cosmic Core and shatter the whole board. Ads and purchases are demo placeholders.');
+  $('foot').textContent=tx('여섯 별의 보석은 별 3개 첫 클리어, 큰 연쇄, 보스 처치, 미션, 보너스 상자로 얻어요. 별가루 상점(별가루 옆 +)에서도 살 수 있어요. 여섯 보석을 하나씩 모으면 우주의 핵으로 합쳐 판 전체를 깨뜨려요. 광고와 결제는 자리만 잡아 둔 데모입니다.','The six star gems are earned from first 3-star clears, big chains, bosses, missions and bonus chests. They are also sold in the Stardust Shop (tap + by your stardust). Hold one of each to fuse the Cosmic Core and shatter the whole board. Ads and purchases are demo placeholders.');
   dustUI();
 }
 $('nights').onclick=e=>{const b=e.target.closest('.nt');if(b&&!b.disabled)startLevel(+b.dataset.k)};
@@ -1647,7 +1667,7 @@ $('xTiles').addEventListener('pointerup',e=>{if(!ptr)return;const p=ptr;ptr=null
   if(sel===i){sel=-1;return}
   sel=i;if(o){E.get(o.id)?.classList.add('sel');$('xTip').textContent=o.s?tx('한 번 더 누르면 특수 조각이 터져요','Tap again to fire the special'):tx('옆 조각을 누르거나 밀어서 바꾸세요','Tap a neighbor or swipe to swap')}tone(1318,.12,0,'sine',.022)});
 const TOOL={ham:[30,'bHammer',['깨고 싶은 조각을 누르세요 · 천둥이 내리쳐요','Tap a piece and thunder strikes it']],las:[45,'bLaser',['조각을 누르면 가로·세로 한 줄씩 레이저가 지나가요','Tap a piece to fire along its row and column']],bh:[60,'bHole',['조각을 누르면 같은 색을 모두 빨아들여요','Tap a piece to swallow every piece of its color']]};
-function noInv(k){$('xTip').textContent=(k==='gl'?tx('여섯 보석을 하나씩 모으면 우주의 핵을 쓸 수 있어요','Collect one of each of the six gems to fuse the Cosmic Core'):tx(invName(k)+' 없음 · 별 3개 첫 클리어, 큰 연쇄, 보스, 미션, 보너스 상자로 얻어요',invName(k)+': none · earn from first 3-star clears, big chains, bosses, missions and bonus chests'));tone(330,.2,0,'triangle',.03);const b=$(IVID[k]);b&&b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:240})}
+function noInv(k){$('xTip').textContent=(k==='gl'?tx('여섯 보석을 하나씩 모으면 우주의 핵을 쓸 수 있어요','Collect one of each of the six gems to fuse the Cosmic Core'):tx(invName(k)+' 없음 · 별 3개 첫 클리어, 큰 연쇄, 보스, 미션, 보너스 상자, 별가루 상점(우측 상단 +)에서 얻어요',invName(k)+': none · earn from 3-star clears, big chains, bosses, missions, chests, or the Stardust Shop (top-right +)'));tone(330,.2,0,'triangle',.03);const b=$(IVID[k]);b&&b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:240})}
 Object.entries(TOOL).forEach(([m,[c,id,tp]])=>$(id).onclick=()=>{if(busy||X.done)return;if(hammer!==m&&!(PR.inv[m]>0)){noInv(m);return}hammer=hammer===m?false:m;hud();tone(hammer?1318:880,.15,0,'sine',.03);$('xTip').textContent=hammer?tx(tp[0],tp[1]):TIP0;document.querySelectorAll('.tl.sel').forEach(e=>e.classList.remove('sel'));sel=-1});
 $('bFuel').onclick=()=>{if(busy||X.done)return;if(!(PR.inv.fuel>0)){noInv('fuel');return}PR.inv.fuel--;mEvt('boost');saveP();X.mv+=3;hud();praise(tx('시간의 보석 +3수','Time Gem +3'));const r=$('bFuel').getBoundingClientRect(),m=document.querySelector('#m3 .moves')?.getBoundingClientRect();swell(0,.4,.06);tone(784,.3,0,'sine',.04);tone(1175,.4,.1,'sine',.04);if(m){const cr=$('xFxC').getBoundingClientRect();for(let n=0;n<16;n++){const sx=r.left+r.width/2-cr.left,sy=r.top-cr.top;add({k:'spark',x:sx,y:sy,vx:(m.left+m.width/2-cr.left-sx)*1.8+(Math.random()-.5)*60,vy:(m.top+m.height/2-cr.top-sy)*1.8,s:FG.cs*.25,c:n%2?'#6dffb4':'#fff8d0',life:.55})}}const mv=document.querySelector('#m3 .moves b');mv&&mv.animate([{transform:'scale(1.4)',color:'#6dffb4'},{transform:'none'}],{duration:500})};
 $('bCre').onclick=async()=>{if(busy||X.done)return;if(!(PR.inv.cre>0)){noInv('cre');return}const c=[];X.T.forEach((o,i)=>{if(o&&!o.s&&!o.k&&o.t>=0&&!VD[i])c.push(i)});if(!c.length)return;busy=true;PR.inv.cre--;mEvt('boost');saveP();hud();
