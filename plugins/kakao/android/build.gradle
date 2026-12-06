@@ -29,6 +29,7 @@ repositories {
 
 dependencies {
     implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:${project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.6.1'}"
     implementation 'com.kakao.sdk:v2-user:2.+'
     implementation 'com.kakao.sdk:v2-share:2.+'
 }
