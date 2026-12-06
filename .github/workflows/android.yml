@@ -21,6 +21,12 @@ jobs:
         run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
       - run: npm install
       - run: npx cap add android
+      - name: Kakao SDK repository and SDK levels
+        run: |
+          sed -i 's#mavenCentral()#mavenCentral()\n        maven { url "https://devrepo.kakao.com/nexus/content/groups/public/" }#' android/build.gradle
+          sed -i 's/minSdkVersion = [0-9]*/minSdkVersion = 23/; s/compileSdkVersion = [0-9]*/compileSdkVersion = 35/' android/variables.gradle
+          echo "android.suppressUnsupportedCompileSdk=35" >> android/gradle.properties
+          cat android/variables.gradle
       - name: Generate app icons from assets/
         run: npx capacitor-assets generate --android --iconBackgroundColor '#1b1352' --iconBackgroundColorDark '#1b1352'
       - run: npx cap sync android
