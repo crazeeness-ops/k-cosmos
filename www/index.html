@@ -1243,7 +1243,7 @@ function genLv(k,seed,g){let h=Math.imul(seed^0x9e3779b9,0x85ebca6b);h^=h>>>13;h
   return{mv,nt,goal,cl:pat,hard,astro,rock,rh,spread}}
 for(let k=7;k<NS;k++)LV.push(genLv(k,k*7919+17,Math.floor(k/7)));
 LV[EI]={mv:30,nt:6,goal:{},cl:null,endless:true};
-const HB0=NS+2,isHB=k=>k>=HB0;for(let g=0;g<GN;g++)LV[HB0+g]={mv:30,nt:6,goal:{},cl:null,boss:3,hp:240+g*20,hid:true};
+const HB0=NS+2,isHB=k=>k>=HB0;for(let g=0;g<GN;g++)LV[HB0+g]={mv:32,nt:6,goal:{},cl:null,boss:3,hp:216+g*18,hid:true};
 const galStars=g=>{let n=0;for(let k=g*7;k<g*7+7;k++)n+=PR.stars[k]||0;return n};
 function layout(n,hard){const c=new Array(64).fill(0);if(!n)return c;
   for(let i=0;i<64;i++){const x=i%8,y=i/8|0,dx=Math.abs(x-3.5),dy=Math.abs(y-3.5);
