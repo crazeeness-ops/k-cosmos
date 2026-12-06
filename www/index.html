@@ -241,6 +241,7 @@ body:has(#map.on){overflow:hidden;overscroll-behavior:none}
 .card .n{font:900 52px/1 Orbitron,"Orbit",sans-serif;margin:12px 0 4px;text-shadow:0 4px 0 #0c0a2c}
 .card p{margin:4px 0;color:#d6d0ff;font-weight:700}
 .row{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.row.two{flex-direction:row}.row.two .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px}
 .ad{height:160px;border-radius:16px;margin-top:16px;display:grid;place-items:center;border:2px dashed var(--line);color:var(--soft);font-weight:700}
 .ad b{display:block;font:900 44px/1 Orbitron,"Orbit",sans-serif;color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
@@ -1050,7 +1051,8 @@ document.addEventListener('keydown',e=>{if($('talkV').classList.contains('on')&&
 let cur='map';
 function show(id){typeof closeSheets==='function'&&closeSheets();document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;stopCatch();if(typeof stopArc==='function')stopArc();window.scrollTo(0,0);dustUI()}
 function dustUI(){document.querySelectorAll('.dustN').forEach(e=>e.textContent=PR.dust.toLocaleString())}
-function toMap(){show('map');renderMap()}
+let pendTalk=null;
+function toMap(){show('map');renderMap();if(pendTalk){const L=pendTalk;pendTalk=null;setTimeout(()=>talk(L),1000)}}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=toMap);
 function reward(n){PR.dust+=n;saveP();dustUI()}
 const IVID={ham:'bHammer',las:'bLaser',bh:'bHole',fuel:'bFuel',shuf:'bShuffle',cre:'bCre',gl:'bGlove'};
@@ -1832,8 +1834,10 @@ function winLevel(){
   const st=1+(X.left0>=LV[k].mv*.25?1:0)+(X.left0>=LV[k].mv*.45?1:0);
   const iv=[];if(!X.endless){if(st===3&&(PR.stars[k]||0)<3)iv.push(IVROT[k%IVROT.length]);if(X.boss&&first){iv.push('bh','cre')}}iv.forEach(t=>giveInv(t,1,false));
   PR.stars[k]=Math.max(PR.stars[k]||0,st);saveP();chord(5,.1);confetti();
+  const bt2=X.boss&&X.boss.type===2,aftL=()=>{let L=k<7?AFTER[k]:k%7===6?galDone(k):null;if(bt2)L=[['x','…이 핵은 내어주지. 하지만 다음 은하에서 기다리겠다.','…Keep this core, then. I will be waiting in the next galaxy.']].concat(L||[]);return L};
   res(NIGHT[k]+tx(' 완성!',' complete'),X.score.toLocaleString(),tx('별가루 +','Stardust +')+gain+(cg?tx(' · 코인 +',' · Coin +')+cg:'')+(iv.length?' · '+iv.map(t=>invName(t)+' +1').join(' · '):'')+(first?tx(' · 새 천체가 태어나요',' · a new body is born'):''),st,
-    [[tx('계속','Continue'),()=>{if(first){PR.ch=k+1;newMag=k%7;gv=Math.floor(k/7);saveP()}toMap();let L=first?(k<7?AFTER[k]:k%7===6?galDone(k):null):null;if(first&&X.boss&&X.boss.type===2)L=[['x','…이 핵은 내어주지. 하지만 다음 은하에서 기다리겠다.','…Keep this core, then. I will be waiting in the next galaxy.']].concat(L||[]);if(L)setTimeout(()=>talk(L),1000)}]]
+    (!X.endless&&st<3?[[tx('다시 하기','Retry'),()=>{if(first){PR.ch=k+1;newMag=k%7;gv=Math.floor(k/7);saveP();pendTalk=aftL()}startLevel(k)},'ghost']]:[]).concat(
+    [[tx('계속','Continue'),()=>{if(first){PR.ch=k+1;newMag=k%7;gv=Math.floor(k/7);saveP()}const L=first?aftL():null;toMap();if(L)setTimeout(()=>talk(L),1000)}]])
     .concat(freeB?[[tx('🎁 무료 보너스 게임','🎁 Free bonus game'),()=>{PR.ch=k+1;newMag=k%7;gv=Math.floor(k/7);saveP();const f=[startCatch,startWeave,startOrbit,startHole][Math.floor(Math.random()*4)];bonusGo(f,true)},'gold']]:[]));
 }
 function outOfMoves(){
@@ -1882,9 +1886,9 @@ setInterval(()=>{if(cur!=='m3'||busy||!X||X.done)return;const els=$('xTiles').ch
 function res(t,n,p,stars,btns){
   $('rBox').innerHTML='';$('rT').textContent=t;$('rN').textContent=n;$('rP').textContent=p;
   $('rStars').innerHTML=stars?[1,2,3].map(k=>'<i class="'+(k<=stars?'':'off')+'"></i>').join(''):'';
-  $('rBtns').innerHTML='';
+  $('rBtns').innerHTML='';$('rBtns').classList.toggle('two',btns.length===2);
   btns.forEach(([label,fn,cls,dis])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.textContent=label;b.disabled=!!dis;b.onclick=()=>{$('resV').classList.remove('on');fn()};$('rBtns').appendChild(b)});
-  $('resV').classList.add('on');setTimeout(()=>$('rBtns').querySelector('button:not(:disabled)')?.focus(),60);
+  $('resV').classList.add('on');setTimeout(()=>($('rBtns').querySelector('button:not(:disabled):not(.ghost)')||$('rBtns').querySelector('button:not(:disabled)'))?.focus(),60);
 }
 let adT,adFn;
 function ad(fn){adFn=fn;$('adV').classList.add('on');let c=5;$('adC').textContent=c;$('adOk').disabled=true;clearInterval(adT);adT=setInterval(()=>{c--;$('adC').textContent=Math.max(c,0);if(c<=0){clearInterval(adT);$('adOk').disabled=false;$('adOk').focus()}},1000)}
