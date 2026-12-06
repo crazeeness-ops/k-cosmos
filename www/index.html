@@ -588,6 +588,11 @@ i.cc{background:radial-gradient(circle at 34% 28%,#fffdf0 0 7%,transparent 12%),
   box-shadow:inset 0 -4px 6px rgba(60,30,0,.5),inset 0 2px 3px rgba(255,255,255,.8),0 6px 10px rgba(0,0,0,.6),0 0 16px rgba(241,200,110,.45)}
 .jK::after{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#bfe8ff,#3a6ad8 70%,#1a2a6a);box-shadow:inset 0 1px 2px rgba(255,255,255,.8),0 0 8px rgba(143,216,255,.7)}
 .joy.act{box-shadow:inset 0 0 0 2px #fff3cf,inset 0 0 0 4px rgba(143,216,255,.6),inset 0 6px 14px rgba(0,0,0,.7),0 8px 20px rgba(0,0,0,.5),0 0 30px rgba(143,216,255,.45)}
+
+/* weave: coloured blocks (the dark empty-cell style was overriding piece colours) */
+#weave .c.p,.mini .c.p{background:linear-gradient(155deg,color-mix(in srgb,var(--k) 25%,#fff) 0%,var(--k) 40%,color-mix(in srgb,var(--k) 62%,#000) 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 2px 0 0 rgba(255,255,255,.28),inset -2px 0 0 rgba(0,0,0,.2),inset 0 -4px 0 rgba(0,0,0,.3),0 3px 6px rgba(0,0,0,.5),0 0 12px color-mix(in srgb,var(--k) 45%,transparent)!important}
+#weave .c.g{background:color-mix(in srgb,var(--k) 38%,#0c0a24)!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 80%,#fff)!important}
+#weave .c.hot{outline:2px solid #fff6c8;outline-offset:-2px}
 </style>
 </head>
 <body>
@@ -1674,7 +1679,7 @@ function ad(fn){adFn=fn;$('adV').classList.add('on');let c=5;$('adC').textConten
 $('adOk').onclick=()=>{$('adV').classList.remove('on');adFn&&adFn()};
 
 /* ================= WEAVE: block mini ================= */
-const N=8,SILK=['','#ff6f91','#5ab8f0','#a993ff','#5fe0b0','#ff9a5a','#ffd84a','#4f7bff'];
+const N=8,SILK=['','#ff4f7e','#36b6ff','#a97bff','#2fdc8e','#ff8a2a','#ffd23a','#ff5ad0'];
 const SH=[['#',3],['##',4],['#/#',4],['###',5],['#/#/#',5],['####',4],['#/#/#/#',4],['#####',2],['#/#/#/#/#',2],['##/##',6],['###/###/###',2],['##/#.',3],['##/.#',3],['#./##',3],['.#/##',3],['###/#../#..',2],['###/..#/..#',2],['#../#../###',2],['..#/..#/###',2],['###/.#.',3],['.#./###',3],['#./##/#.',3],['.#/##/.#',3],['##./.##',3],['.##/##.',3],['#./##/.#',3],['.#/##/#.',3],['#../###',3],['..#/###',3],['###/#..',3],['###/..#',3]];
 const BAG=[];SH.forEach(([s,w],i)=>{for(let k=0;k<w;k++)BAG.push(i)});
 function shape(i,col){const rows=SH[i][0].split('/'),cells=[];rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')cells.push([y,x])}));return{i,col,cells,h:rows.length,w:rows[0].length}}
